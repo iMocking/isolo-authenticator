@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="isolo_authenticator"
+        android:label="情报令"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
