@@ -1,3 +1,4 @@
+/// 用户档案数据模型
 class UserProfile {
   final String codename;
   final int level;
@@ -8,15 +9,15 @@ class UserProfile {
   final String rank;
   final String operativeSince;
 
-  UserProfile({
-    required this.codename,
-    required this.level,
-    required this.clearance,
-    required this.xp,
-    required this.missions,
-    required this.streak,
-    required this.rank,
-    required this.operativeSince,
+  const UserProfile({
+    this.codename = 'OPERATOR-X',
+    this.level = 1,
+    this.clearance = 'ALPHA',
+    this.xp = 0,
+    this.missions = 0,
+    this.streak = 0,
+    this.rank = 'RECRUIT',
+    this.operativeSince = '',
   });
 
   UserProfile copyWith({
@@ -40,4 +41,26 @@ class UserProfile {
       operativeSince: operativeSince ?? this.operativeSince,
     );
   }
+
+  Map<String, dynamic> toJson() => {
+    'codename': codename,
+    'level': level,
+    'clearance': clearance,
+    'xp': xp,
+    'missions': missions,
+    'streak': streak,
+    'rank': rank,
+    'operativeSince': operativeSince,
+  };
+
+  factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
+    codename: json['codename'] as String? ?? 'OPERATOR-X',
+    level: json['level'] as int? ?? 1,
+    clearance: json['clearance'] as String? ?? 'ALPHA',
+    xp: json['xp'] as int? ?? 0,
+    missions: json['missions'] as int? ?? 0,
+    streak: json['streak'] as int? ?? 0,
+    rank: json['rank'] as String? ?? 'RECRUIT',
+    operativeSince: json['operativeSince'] as String? ?? '',
+  );
 }

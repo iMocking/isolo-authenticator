@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../models/enums.dart';
+import 'nexus_theme.dart';
+import 'ironcore_theme.dart';
+import 'comiket_theme.dart';
 
+/// 主题数据容器（38 个颜色/字体/圆角字段）
 class AppThemeData {
   final Brightness brightness;
   final Color primary;
@@ -45,7 +48,7 @@ class AppThemeData {
   final TextStyle bodyFont;
   final TextStyle monoFont;
 
-  AppThemeData({
+  const AppThemeData({
     required this.brightness,
     required this.primary,
     required this.primaryHover,
@@ -90,18 +93,21 @@ class AppThemeData {
   });
 }
 
+/// 主题管理器
 class AppTheme {
+  /// 根据枚举类型获取主题数据
   static AppThemeData getThemeData(ThemeType type) {
     switch (type) {
       case ThemeType.nexus:
-        return _nexusTheme();
+        return nexusTheme();
       case ThemeType.ironcore:
-        return _ironcoreTheme();
+        return ironcoreTheme();
       case ThemeType.comiket:
-        return _comiketTheme();
+        return comiketTheme();
     }
   }
 
+  /// 生成 Material ThemeData
   static ThemeData getMaterialTheme(ThemeType type) {
     final t = getThemeData(type);
     return ThemeData(
@@ -152,10 +158,8 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: t.displayFont.copyWith(
-          fontSize: 13,
-          color: t.primary,
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.1,
+          fontSize: 13, color: t.primary,
+          fontWeight: FontWeight.w600, letterSpacing: 0.1,
         ),
       ),
       cardTheme: CardThemeData(
@@ -185,146 +189,9 @@ class AppTheme {
       ),
     );
   }
-
-  static AppThemeData _nexusTheme() {
-    return AppThemeData(
-      brightness: Brightness.dark,
-      primary: const Color(0xFF00F0FF),
-      primaryHover: const Color(0xFF00D4E0),
-      primaryActive: const Color(0xFF00B8C4),
-      primaryBg: const Color(0xFF00F0FF).withValues(alpha: 0.08),
-      primaryBgHover: const Color(0xFF00F0FF).withValues(alpha: 0.14),
-      primaryBgActive: const Color(0xFF00F0FF).withValues(alpha: 0.20),
-      primaryBorder: const Color(0xFF00F0FF).withValues(alpha: 0.25),
-      primaryForeground: const Color(0xFF0A0E1A),
-      accent: const Color(0xFFFF2D95),
-      accentHover: const Color(0xFFE0267F),
-      accentBg: const Color(0xFFFF2D95).withValues(alpha: 0.10),
-      accentBorder: const Color(0xFFFF2D95).withValues(alpha: 0.30),
-      bgPrimary: const Color(0xFF0A0E1A),
-      bgSecondary: const Color(0xFF0F1428),
-      bgTertiary: const Color(0xFF141A36),
-      bgElevated: const Color(0xFF1A2142),
-      bgSurface: const Color(0xFF0D1225),
-      bgOverlay: const Color(0xFF0A0E1A).withValues(alpha: 0.92),
-      fgPrimary: const Color(0xFFE8F0FF),
-      fgSecondary: const Color(0xFF8A9CC0),
-      fgTertiary: const Color(0xFF5A6A8A),
-      fgOnPrimary: const Color(0xFF0A0E1A),
-      borderDefault: const Color(0xFF00F0FF).withValues(alpha: 0.12),
-      borderStrong: const Color(0xFF00F0FF).withValues(alpha: 0.25),
-      borderFocus: const Color(0xFF00F0FF).withValues(alpha: 0.50),
-      success: const Color(0xFF00FF88),
-      successBg: const Color(0xFF00FF88).withValues(alpha: 0.10),
-      warning: const Color(0xFFFFAA00),
-      warningBg: const Color(0xFFFFAA00).withValues(alpha: 0.10),
-      error: const Color(0xFFFF3355),
-      errorBg: const Color(0xFFFF3355).withValues(alpha: 0.10),
-      info: const Color(0xFF00F0FF),
-      infoBg: const Color(0xFF00F0FF).withValues(alpha: 0.08),
-      radiusSm: 4,
-      radiusMd: 8,
-      radiusLg: 12,
-      radiusFull: 9999,
-      displayFont: GoogleFonts.orbitron(),
-      bodyFont: GoogleFonts.rajdhani(),
-      monoFont: GoogleFonts.jetBrainsMono(),
-    );
-  }
-
-  static AppThemeData _ironcoreTheme() {
-    return AppThemeData(
-      brightness: Brightness.dark,
-      primary: const Color(0xFFF0A030),
-      primaryHover: const Color(0xFFD89020),
-      primaryActive: const Color(0xFFC08018),
-      primaryBg: const Color(0xFFF0A030).withValues(alpha: 0.08),
-      primaryBgHover: const Color(0xFFF0A030).withValues(alpha: 0.14),
-      primaryBgActive: const Color(0xFFF0A030).withValues(alpha: 0.20),
-      primaryBorder: const Color(0xFFF0A030).withValues(alpha: 0.25),
-      primaryForeground: const Color(0xFF1A1C20),
-      accent: const Color(0xFF4ECDC4),
-      accentHover: const Color(0xFF3EBBB3),
-      accentBg: const Color(0xFF4ECDC4).withValues(alpha: 0.10),
-      accentBorder: const Color(0xFF4ECDC4).withValues(alpha: 0.30),
-      bgPrimary: const Color(0xFF1A1C20),
-      bgSecondary: const Color(0xFF22252B),
-      bgTertiary: const Color(0xFF2A2E36),
-      bgElevated: const Color(0xFF2E323A),
-      bgSurface: const Color(0xFF1E2128),
-      bgOverlay: const Color(0xFF1A1C20).withValues(alpha: 0.92),
-      fgPrimary: const Color(0xFFE0DDD4),
-      fgSecondary: const Color(0xFF8A8778),
-      fgTertiary: const Color(0xFF5A5850),
-      fgOnPrimary: const Color(0xFF1A1C20),
-      borderDefault: const Color(0xFFF0A030).withValues(alpha: 0.12),
-      borderStrong: const Color(0xFFF0A030).withValues(alpha: 0.22),
-      borderFocus: const Color(0xFFF0A030).withValues(alpha: 0.45),
-      success: const Color(0xFF4ECDC4),
-      successBg: const Color(0xFF4ECDC4).withValues(alpha: 0.10),
-      warning: const Color(0xFFF0A030),
-      warningBg: const Color(0xFFF0A030).withValues(alpha: 0.10),
-      error: const Color(0xFFE74C3C),
-      errorBg: const Color(0xFFE74C3C).withValues(alpha: 0.10),
-      info: const Color(0xFF4ECDC4),
-      infoBg: const Color(0xFF4ECDC4).withValues(alpha: 0.08),
-      radiusSm: 2,
-      radiusMd: 6,
-      radiusLg: 8,
-      radiusFull: 9999,
-      displayFont: GoogleFonts.chakraPetch(),
-      bodyFont: GoogleFonts.chakraPetch(),
-      monoFont: GoogleFonts.jetBrainsMono(),
-    );
-  }
-
-  static AppThemeData _comiketTheme() {
-    return AppThemeData(
-      brightness: Brightness.light,
-      primary: const Color(0xFFFF6B9D),
-      primaryHover: const Color(0xFFFF528A),
-      primaryActive: const Color(0xFFFF3D7A),
-      primaryBg: const Color(0xFFFF6B9D).withValues(alpha: 0.08),
-      primaryBgHover: const Color(0xFFFF6B9D).withValues(alpha: 0.14),
-      primaryBgActive: const Color(0xFFFF6B9D).withValues(alpha: 0.20),
-      primaryBorder: const Color(0xFFFF6B9D).withValues(alpha: 0.25),
-      primaryForeground: Colors.white,
-      accent: const Color(0xFFA78BFA),
-      accentHover: const Color(0xFF9370F7),
-      accentBg: const Color(0xFFA78BFA).withValues(alpha: 0.10),
-      accentBorder: const Color(0xFFA78BFA).withValues(alpha: 0.30),
-      bgPrimary: const Color(0xFFFAF5FF),
-      bgSecondary: const Color(0xFFF3E8FF),
-      bgTertiary: const Color(0xFFEDE9FE),
-      bgElevated: Colors.white,
-      bgSurface: Colors.white,
-      bgOverlay: const Color(0xFFFAF5FF).withValues(alpha: 0.92),
-      fgPrimary: const Color(0xFF4A3F5C),
-      fgSecondary: const Color(0xFF7C6F8F),
-      fgTertiary: const Color(0xFFA89BBC),
-      fgOnPrimary: Colors.white,
-      borderDefault: const Color(0xFFFF6B9D).withValues(alpha: 0.15),
-      borderStrong: const Color(0xFFFF6B9D).withValues(alpha: 0.30),
-      borderFocus: const Color(0xFFFF6B9D).withValues(alpha: 0.50),
-      success: const Color(0xFF34D399),
-      successBg: const Color(0xFF34D399).withValues(alpha: 0.10),
-      warning: const Color(0xFFFBBF24),
-      warningBg: const Color(0xFFFBBF24).withValues(alpha: 0.10),
-      error: const Color(0xFFF87171),
-      errorBg: const Color(0xFFF87171).withValues(alpha: 0.10),
-      info: const Color(0xFF60A5FA),
-      infoBg: const Color(0xFF60A5FA).withValues(alpha: 0.08),
-      radiusSm: 6,
-      radiusMd: 12,
-      radiusLg: 16,
-      radiusFull: 9999,
-      displayFont: GoogleFonts.mPlusRounded1c(),
-      bodyFont: GoogleFonts.mPlusRounded1c(),
-      monoFont: GoogleFonts.jetBrainsMono(),
-    );
-  }
 }
 
+/// 主题状态 Provider
 class AppThemeProvider extends ChangeNotifier {
   ThemeType _currentTheme = ThemeType.nexus;
 

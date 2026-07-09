@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../theme/app_theme.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/providers.dart';
 
-class ScanlineOverlay extends StatefulWidget {
+/// 扫描线动画覆盖层
+class ScanlineOverlay extends ConsumerStatefulWidget {
   const ScanlineOverlay({super.key});
 
   @override
-  State<ScanlineOverlay> createState() => _ScanlineOverlayState();
+  ConsumerState<ScanlineOverlay> createState() => _ScanlineOverlayState();
 }
 
-class _ScanlineOverlayState extends State<ScanlineOverlay>
+class _ScanlineOverlayState extends ConsumerState<ScanlineOverlay>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
@@ -19,7 +20,14 @@ class _ScanlineOverlayState extends State<ScanlineOverlay>
     _controller = AnimationController(
       duration: const Duration(seconds: 3),
       vsync: this,
-    )..repeat();
+    );
+    _syncAnimationState();
+  }
+
+  @override
+  void didUpdateWidget(covariant ScanlineOverlay oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncAnimationState();
   }
 
   @override
@@ -28,47 +36,60 @@ class _ScanlineOverlayState extends State<ScanlineOverlay>
     super.dispose();
   }
 
+  void _syncAnimationState() {
+    final settings = ref.read(appStateProvider).settings;
+    if (settings.scanAnimation) {
+      _controller.repeat(reverse: false);
+    } else {
+      _controller.stop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Provider.of<AppThemeProvider>(context).theme;
-    return Positioned.fill(
-      child: IgnorePointer(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return AnimatedBuilder(
-              animation: _controller,
-              builder: (context, child) {
-                final top = _controller.value * constraints.maxHeight;
-                return Stack(
-                  children: [
-                    Positioned(
-                      top: top,
-                      left: 0,
-                      right: 0,
-                      height: 2,
-                      child: ShaderMask(
-                        shaderCallback: (Rect bounds) {
-                          return LinearGradient(
-                            colors: [
-                              Colors.transparent,
-                              theme.primary.withValues(alpha: 0.8),
-                              Colors.transparent,
-                            ],
-                          ).createShader(bounds);
-                        },
-                        child: Container(
-                          height: 2,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            );
-          },
-        ),
+    final theme = ref.watch(themeProvider).theme;
+
+    return IgnorePointer(
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          return CustomPaint(
+            size: Size.infinite,
+            painter: _ScanlinePainter(theme.primary, _controller.value),
+          );
+        },
       ),
     );
+  }
+}
+
+class _ScanlinePainter extends CustomPainter {
+  final Color color;
+  final double progress;
+
+  _ScanlinePainter(this.color, this.progress);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final y = size.height * progress;
+    final paint = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          Colors.transparent,
+          color.withValues(alpha: 0.6),
+          color.withValues(alpha: 0.8),
+          color.withValues(alpha: 0.6),
+          Colors.transparent,
+        ],
+      ).createShader(Rect.fromLTWH(0, y - 2, size.width, 4));
+
+    canvas.drawRect(Rect.fromLTWH(0, y - 2, size.width, 4), paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _ScanlinePainter oldDelegate) {
+    return oldDelegate.progress != progress;
   }
 }

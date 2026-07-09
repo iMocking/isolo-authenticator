@@ -1,24 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../theme/app_theme.dart';
-import '../providers/app_state.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/providers.dart';
 
-class GridPattern extends StatelessWidget {
+/// 网格背景装饰
+class GridPattern extends ConsumerWidget {
   const GridPattern({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Provider.of<AppThemeProvider>(context).theme;
-    final appState = Provider.of<AppState>(context);
-    return Positioned.fill(
-      child: IgnorePointer(
-        child: CustomPaint(
-          painter: _GridPainter(
-            theme.borderDefault,
-            appState.settings.gridSize,
-            appState.settings.gridOpacity,
-          ),
-        ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final appState = ref.watch(appStateProvider);
+    final theme = ref.watch(themeProvider).theme;
+    final gridSize = appState.settings.gridSize;
+    final gridOpacity = appState.settings.gridOpacity;
+
+    return IgnorePointer(
+      child: CustomPaint(
+        size: Size.infinite,
+        painter: _GridPainter(theme.primary, gridSize, gridOpacity),
       ),
     );
   }

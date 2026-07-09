@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'app_theme.dart';
+
+/// IRONCORE 主题（暗黑机械装甲/军用风格）
+AppThemeData ironcoreTheme() {
+  return AppThemeData(
+    brightness: Brightness.dark,
+    primary: const Color(0xFFF0A030),
+    primaryHover: const Color(0xFFD89020),
+    primaryActive: const Color(0xFFC08018),
+    primaryBg: const Color(0xFFF0A030).withValues(alpha: 0.08),
+    primaryBgHover: const Color(0xFFF0A030).withValues(alpha: 0.14),
+    primaryBgActive: const Color(0xFFF0A030).withValues(alpha: 0.20),
+    primaryBorder: const Color(0xFFF0A030).withValues(alpha: 0.25),
+    primaryForeground: const Color(0xFF1A1C20),
+    accent: const Color(0xFF4ECDC4),
+    accentHover: const Color(0xFF3EBBB3),
+    accentBg: const Color(0xFF4ECDC4).withValues(alpha: 0.10),
+    accentBorder: const Color(0xFF4ECDC4).withValues(alpha: 0.30),
+    bgPrimary: const Color(0xFF1A1C20),
+    bgSecondary: const Color(0xFF22252B),
+    bgTertiary: const Color(0xFF2A2E36),
+    bgElevated: const Color(0xFF2E323A),
+    bgSurface: const Color(0xFF1E2128),
+    bgOverlay: const Color(0xFF1A1C20).withValues(alpha: 0.92),
+    fgPrimary: const Color(0xFFE0DDD4),
+    fgSecondary: const Color(0xFF8A8778),
+    fgTertiary: const Color(0xFF5A5850),
+    fgOnPrimary: const Color(0xFF1A1C20),
+    borderDefault: const Color(0xFFF0A030).withValues(alpha: 0.12),
+    borderStrong: const Color(0xFFF0A030).withValues(alpha: 0.22),
+    borderFocus: const Color(0xFFF0A030).withValues(alpha: 0.45),
+    success: const Color(0xFF4ECDC4),
+    successBg: const Color(0xFF4ECDC4).withValues(alpha: 0.10),
+    warning: const Color(0xFFF0A030),
+    warningBg: const Color(0xFFF0A030).withValues(alpha: 0.10),
+    error: const Color(0xFFE74C3C),
+    errorBg: const Color(0xFFE74C3C).withValues(alpha: 0.10),
+    info: const Color(0xFF4ECDC4),
+    infoBg: const Color(0xFF4ECDC4).withValues(alpha: 0.08),
+    radiusSm: 2,
+    radiusMd: 6,
+    radiusLg: 8,
+    radiusFull: 9999,
+    displayFont: GoogleFonts.chakraPetch(),
+    bodyFont: GoogleFonts.chakraPetch(),
+    monoFont: GoogleFonts.jetBrainsMono(),
+  );
+}

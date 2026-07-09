@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../theme/app_theme.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/providers.dart';
 
-class StatusBar extends StatelessWidget {
+class StatusBar extends ConsumerWidget {
   final String title;
   final String? status;
   final String? statusText;
@@ -15,8 +15,8 @@ class StatusBar extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Provider.of<AppThemeProvider>(context).theme;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = ref.watch(themeProvider).theme;
     final isOnline = status == 'online';
 
     return Container(

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../theme/app_theme.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
+import '../providers/providers.dart';
 
-class BottomNav extends StatelessWidget {
+/// 底部导航栏
+class BottomNav extends ConsumerWidget {
   final int currentIndex;
-  final void Function(int) onTap;
+  final ValueChanged<int> onTap;
 
   const BottomNav({
     super.key,
@@ -14,80 +15,72 @@ class BottomNav extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Provider.of<AppThemeProvider>(context).theme;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = ref.watch(themeProvider).theme;
     final loc = AppLocalizations.of(context);
 
     final items = [
-      _NavItem(icon: Icons.vpn_key, label: loc.translate('nav.tokens')),
-      _NavItem(icon: Icons.qr_code_scanner, label: loc.translate('nav.scan')),
-      _NavItem(icon: Icons.settings, label: loc.translate('nav.config')),
-      _NavItem(icon: Icons.person_outline, label: loc.translate('nav.agent')),
+      _NavItem(Icons.vpn_key, loc.translate('nav.tokens')),
+      _NavItem(Icons.qr_code_scanner, loc.translate('nav.scan')),
+      _NavItem(Icons.settings, loc.translate('nav.config')),
+      _NavItem(Icons.person_outline, loc.translate('nav.agent')),
     ];
 
     return Container(
-      height: 64 + MediaQuery.of(context).padding.bottom,
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).padding.bottom,
-      ),
       decoration: BoxDecoration(
-        color: theme.bgSecondary,
         border: Border(
-          top: BorderSide(color: theme.borderDefault, width: 1),
+          top: BorderSide(color: theme.borderDefault, width: 0.5),
         ),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: List.generate(items.length, (index) {
-          final isActive = currentIndex == index;
-          final item = items[index];
-          return Expanded(
-            child: GestureDetector(
-              onTap: () => onTap(index),
-              behavior: HitTestBehavior.opaque,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: Icon(
-                      item.icon,
-                      size: 20,
-                      color:
-                          isActive ? theme.primary : theme.fgTertiary,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    item.label,
-                    style: theme.displayFont.copyWith(
-                      fontSize: 10,
-                      color: isActive
-                          ? theme.primary
-                          : theme.fgTertiary,
-                      fontWeight: isActive
-                          ? FontWeight.w500
-                          : FontWeight.w400,
-                      letterSpacing: 0.08,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  if (isActive)
-                    Container(
-                      width: 16,
-                      height: 2,
-                      decoration: BoxDecoration(
-                        color: theme.primary,
-                        borderRadius: BorderRadius.circular(1),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: List.generate(items.length, (index) {
+              final item = items[index];
+              final isActive = index == currentIndex;
+
+              return GestureDetector(
+                onTap: () => onTap(index),
+                behavior: HitTestBehavior.opaque,
+                child: SizedBox(
+                  width: 72,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        item.icon,
+                        size: 20,
+                        color: isActive ? theme.primary : theme.fgTertiary,
                       ),
-                    ),
-                ],
-              ),
-            ),
-          );
-        }),
+                      const SizedBox(height: 4),
+                      Text(
+                        item.label,
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight:
+                              isActive ? FontWeight.w600 : FontWeight.w400,
+                          color:
+                              isActive ? theme.primary : theme.fgTertiary,
+                          letterSpacing: 0.1,
+                        ),
+                      ),
+                      if (isActive)
+                        Container(
+                          margin: const EdgeInsets.only(top: 4),
+                          width: 16,
+                          height: 1.5,
+                          color: theme.primary,
+                        ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ),
+        ),
       ),
     );
   }
@@ -97,5 +90,5 @@ class _NavItem {
   final IconData icon;
   final String label;
 
-  _NavItem({required this.icon, required this.label});
+  const _NavItem(this.icon, this.label);
 }
