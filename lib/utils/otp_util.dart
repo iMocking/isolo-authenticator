@@ -1,5 +1,4 @@
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
 import 'package:crypto/crypto.dart';
 
 /// 解析 otpauth:// URI 后的结果
@@ -190,57 +189,57 @@ class OtpUtil {
     }
   }
 
-  /// 根据发行方名称返回对应的 Material Icon
-  static IconData iconForIssuer(String issuer) {
+  /// 根据发行方名称返回对应的图标名（与 iconRegistry 的键一致）
+  static String iconNameForIssuer(String issuer) {
     switch (issuer.toUpperCase()) {
       case 'GITHUB':
-        return Icons.code;
+        return 'code';
       case 'GOOGLE':
       case 'GMAIL':
-        return Icons.security;
+        return 'security';
       case 'DISCORD':
-        return Icons.chat;
+        return 'chat';
       case 'STEAM':
-        return Icons.videogame_asset;
+        return 'videogame_asset';
       case 'MICROSOFT':
       case 'AZURE':
-        return Icons.cloud;
+        return 'cloud';
       case 'AMAZON':
       case 'AWS':
-        return Icons.shopping_cart;
+        return 'shopping_cart';
       case 'FACEBOOK':
       case 'META':
-        return Icons.facebook;
+        return 'group';
       case 'TWITTER':
       case 'X':
-        return Icons.alternate_email;
+        return 'alternate_email';
       case 'APPLE':
-        return Icons.apple;
+        return 'phone_iphone';
       case 'DROPBOX':
-        return Icons.cloud_download;
+        return 'cloud_download';
       case 'SLACK':
-        return Icons.chat_bubble;
+        return 'chat_bubble';
       case 'ADOBE':
-        return Icons.brush;
+        return 'brush';
       case 'DOCKER':
       case 'DOCKER HUB':
-        return Icons.dns;
+        return 'dns';
       case 'GITLAB':
-        return Icons.fork_left;
+        return 'fork_left';
       case 'BITBUCKET':
-        return Icons.source;
+        return 'source';
       case 'HEROKU':
-        return Icons.developer_mode;
+        return 'developer_mode';
       case 'NETLIFY':
-        return Icons.web;
+        return 'web';
       case 'VERCEL':
-        return Icons.bolt;
+        return 'bolt';
       case 'DIGITALOCEAN':
-        return Icons.water_drop;
+        return 'water_drop';
       case 'NPM':
-        return Icons.inventory_2;
+        return 'inventory_2';
       default:
-        return Icons.vpn_key;
+        return 'shield_quantum';
     }
   }
 

@@ -1,6 +1,7 @@
 // ignore_for_file: non_const_argument_for_const_parameter
 
 import 'package:flutter/material.dart';
+import '../utils/icon_registry.dart';
 
 /// 2FA 令牌数据模型
 class Token {
@@ -42,29 +43,38 @@ class Token {
     );
   }
 
-  /// 序列化为 JSON Map
+  /// 序列化为 JSON Map（存图标名称而非 codePoint）
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
     'issuer': issuer,
-    'iconCodePoint': icon.codePoint,
-    'iconFontFamily': icon.fontFamily,
+    'iconName': iconNameOf(icon),
     'secret': secret,
     'xp': xp,
     'createdAt': createdAt.toIso8601String(),
   };
 
-  /// 从 JSON Map 反序列化
-  factory Token.fromJson(Map<String, dynamic> json) => Token(
-    id: json['id'] as String,
-    name: json['name'] as String,
-    issuer: json['issuer'] as String,
-    icon: IconData(
-      json['iconCodePoint'] as int,
-      fontFamily: json['iconFontFamily'] as String?,
-    ),
-    secret: json['secret'] as String,
-    xp: json['xp'] as int? ?? 0,
-    createdAt: DateTime.parse(json['createdAt'] as String),
-  );
+  /// 从 JSON Map 反序列化（兼容旧格式 iconCodePoint + iconFontFamily）
+  factory Token.fromJson(Map<String, dynamic> json) {
+    IconData icon;
+    final iconName = json['iconName'] as String?;
+    if (iconName != null && iconName.isNotEmpty) {
+      icon = resolveIcon(iconName);
+    } else {
+      // 向后兼容：旧格式使用 iconCodePoint
+      icon = IconData(
+        json['iconCodePoint'] as int? ?? Icons.vpn_key.codePoint,
+        fontFamily: json['iconFontFamily'] as String?,
+      );
+    }
+    return Token(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      issuer: json['issuer'] as String,
+      icon: icon,
+      secret: json['secret'] as String,
+      xp: json['xp'] as int? ?? 0,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
+  }
 }

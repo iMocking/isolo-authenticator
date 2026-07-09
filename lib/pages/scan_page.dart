@@ -6,6 +6,7 @@ import '../widgets/status_bar.dart';
 import '../providers/providers.dart';
 import '../models/token.dart';
 import '../utils/otp_util.dart';
+import '../utils/icon_registry.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/scan_viewport.dart';
 import '../widgets/blinking_cursor.dart';
@@ -195,7 +196,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       id: '${now.millisecondsSinceEpoch}_${now.microsecondsSinceEpoch}',
       name: data.issuer.toUpperCase().replaceAll(' ', '-'),
       issuer: data.issuer,
-      icon: OtpUtil.iconForIssuer(data.issuer),
+      icon: resolveIcon(OtpUtil.iconNameForIssuer(data.issuer)),
       secret: data.secret,
       xp: 10,
       createdAt: now,
