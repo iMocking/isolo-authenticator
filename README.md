@@ -88,7 +88,7 @@ lib/
 ### 运行
 
 ```bash
-cd isolo_authenticator
+cd flutter
 
 # 获取依赖
 flutter pub get

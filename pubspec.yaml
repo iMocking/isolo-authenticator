@@ -1,4 +1,4 @@
-name: isolo_authenticator
+name: flutter
 description: "情报令 - NEXUS赛博朋克风格2FA认证器"
 publish_to: 'none'
 version: 1.0.0+1
